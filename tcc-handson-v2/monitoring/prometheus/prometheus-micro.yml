@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "pedidos"
+    static_configs:
+      - targets: ["pedidos:8000"]
+    metrics_path: /metrics
+
+  - job_name: "pagamentos"
+    static_configs:
+      - targets: ["pagamentos:8000"]
+    metrics_path: /metrics
+
+  - job_name: "notificacoes"
+    static_configs:
+      - targets: ["notificacoes:8000"]
+    metrics_path: /metrics

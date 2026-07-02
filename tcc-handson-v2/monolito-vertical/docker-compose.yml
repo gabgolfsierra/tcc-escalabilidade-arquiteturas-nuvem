@@ -1,0 +1,40 @@
+services:
+
+  app:
+    build: ./app
+    container_name: monolito_vertical_app
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1024M
+    networks:
+      - tcc_net
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: monolito_vertical_prometheus
+    volumes:
+      - ../monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - tcc_net
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: monolito_vertical_grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning
+    networks:
+      - tcc_net
+
+networks:
+  tcc_net:
+    driver: bridge
