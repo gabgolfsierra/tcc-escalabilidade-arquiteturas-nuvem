@@ -101,6 +101,3 @@ em arquiteturas de sistemas em nuvem. Trabalho de Conclusão de Curso
 (Bacharelado em Sistemas de Informação) — CEFET-RJ, Rio de Janeiro, 2026.
 ```
 
-## Licença
-
-Sugestão: MIT para o código e CC BY 4.0 para textos e figuras. Ajuste conforme sua preferência antes de tornar o repositório público.
